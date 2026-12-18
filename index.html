@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c4c9bd">
+    <link rel="icon" href="data:,">
+    <title>AZURE</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      <section id="home" class="view home-view" aria-label="AZURE">
+        <div id="character-stage" class="character-stage" data-mood="idle">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <button id="character" class="character-button" type="button" aria-label="Hablar con AZURE">
+            <img id="character-image" class="character-image" alt="AZURE, según la imagen de referencia" draggable="false">
+            <span id="art-placeholder" class="art-placeholder" hidden></span>
+          </button>
+          <span id="mood-name" class="sr-only">Tranquilo</span>
+          <span id="dialogue-caption" class="sr-only">AZURE</span>
+          <span id="message-count" class="sr-only">01</span>
+          <div id="sparkles" class="sparkles" aria-hidden="true"></div>
+          <div class="conversation" aria-live="polite">
+            <p id="dialogue" class="dialogue">Oh... hola. Me alegra que hayas llegado. Puedes quedarte un ratito.</p>
+            <button id="talk-button" class="talk-button" type="button" aria-label="Escuchar a AZURE de nuevo">↻</button>
+          </div>
+          <a class="draw-link" href="#draw" aria-label="Abrir el lienzo DRAW">DRAW <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section id="draw" class="view draw-view" aria-label="Lienzo de dibujo" hidden>
+        <a class="back-link" href="#home" aria-label="Volver con AZURE">←</a>
+        <div class="canvas-card">
+          <div class="canvas-wrap">
+            <canvas id="drawing-canvas" aria-label="Lienzo de dibujo interactivo"></canvas>
+            <div id="canvas-empty" class="canvas-empty" aria-hidden="true"><span>✳</span></div>
+          </div>
+          <span id="canvas-status" class="sr-only">Listo para crear</span>
+          <span id="stroke-count" class="sr-only">0 trazos</span>
+        </div>
+        <aside class="tools-panel" aria-label="Herramientas">
+          <select id="brush-type" aria-label="Tipo de pincel">
+            <option value="normal">Normal</option>
+            <option value="pencil">Lápiz</option>
+            <option value="soft">Suave</option>
+            <option value="watercolor">Acuarela</option>
+            <option value="marker">Marcador</option>
+            <option value="eraser">Borrador</option>
+          </select>
+          <label class="sr-only" for="brush-size">Tamaño del pincel</label>
+          <input id="brush-size" type="range" min="1" max="60" value="8" aria-label="Tamaño del pincel">
+          <output id="size-output" for="brush-size" class="sr-only">8 px</output>
+          <label class="sr-only" for="brush-opacity">Opacidad del pincel</label>
+          <input id="brush-opacity" type="range" min="10" max="100" value="100" aria-label="Opacidad del pincel">
+          <output id="opacity-output" for="brush-opacity" class="sr-only">100%</output>
+          <div class="swatches" aria-label="Colores">
+            <button class="swatch selected" type="button" data-color="#342d2a" aria-label="Marrón profundo"></button>
+            <button class="swatch" type="button" data-color="#71615b" aria-label="Topo"></button>
+            <button class="swatch" type="button" data-color="#766276" aria-label="Malva"></button>
+            <button class="swatch" type="button" data-color="#a86e9b" aria-label="Violeta floral"></button>
+            <button class="swatch" type="button" data-color="#9eab9b" aria-label="Verde salvia"></button>
+            <label class="custom-swatch" title="Elegir otro color"><input id="custom-color" type="color" value="#342d2a" aria-label="Elegir color personalizado"><span>＋</span></label>
+          </div>
+          <button id="undo-button" class="icon-action" type="button" aria-label="Deshacer" title="Deshacer">↶</button>
+          <button id="redo-button" class="icon-action" type="button" aria-label="Rehacer" title="Rehacer">↷</button>
+          <button id="clear-button" class="icon-action" type="button" aria-label="Limpiar" title="Limpiar">⌫</button>
+          <button id="download-button" class="download-button" type="button" aria-label="Descargar dibujo" title="Descargar PNG">↓</button>
+          <span id="color-preview" class="sr-only"></span>
+          <span id="color-value" class="sr-only">#342D2A</span>
+          <span id="draw-comment" class="sr-only">Qué ganas de ver qué vas a crear.</span>
+        </aside>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
